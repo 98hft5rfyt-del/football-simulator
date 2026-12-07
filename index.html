@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Кар'єра футболіста — симулятор</title>
+  <meta name="description" content="Текстовий симулятор кар'єри футболіста: почни в 11 років в академії і стань легендою.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Екран створення гравця -->
+    <section id="screen-start" class="screen">
+      <div class="hero">
+        <div class="ball">⚽</div>
+        <h1>Кар'єра футболіста</h1>
+        <p class="sub">Тобі 11 років. У тебе є м'яч, мрія і перша академія. Що буде далі — залежить від тебе.</p>
+      </div>
+      <div class="card">
+        <label>Ім'я та прізвище
+          <input id="in-name" maxlength="28" placeholder="Напр. Андрій Коваленко">
+        </label>
+        <label>Позиція</label>
+        <div id="in-pos" class="chips"></div>
+        <label>Країна</label>
+        <div id="in-country" class="chips"></div>
+        <label>Перша академія</label>
+        <div id="in-academy" class="chips col"></div>
+        <button id="btn-start" class="btn primary big">Почати кар'єру ▶</button>
+        <button id="btn-continue" class="btn ghost big hidden">Продовжити збережену гру</button>
+      </div>
+    </section>
+
+    <!-- Основний екран гри -->
+    <section id="screen-game" class="screen hidden">
+      <header class="top card">
+        <div class="who">
+          <div class="avatar" id="g-avatar">⚽</div>
+          <div>
+            <div class="name" id="g-name"></div>
+            <div class="meta" id="g-meta"></div>
+          </div>
+          <div class="ovr"><span id="g-ovr">0</span><small>OVR</small></div>
+        </div>
+        <div class="club" id="g-club"></div>
+        <div class="date" id="g-date"></div>
+      </header>
+
+      <div class="card">
+        <div class="bars" id="g-bars"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Навички</h3>
+          <div id="g-attrs"></div>
+        </div>
+        <div class="card">
+          <h3>Сезон</h3>
+          <div id="g-season"></div>
+          <h3 class="mt">Кар'єра</h3>
+          <div id="g-career"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Що робитимеш цього місяця?</h3>
+        <div id="g-actions" class="actions"></div>
+        <div class="row small-btns">
+          <button class="btn ghost" id="btn-shop">🛍️ Магазин</button>
+          <button class="btn ghost" id="btn-history">📜 Історія сезонів</button>
+          <button class="btn ghost" id="btn-trophies">🏆 Трофеї</button>
+          <button class="btn ghost danger" id="btn-new">↺ Нова гра</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Хроніка</h3>
+        <div id="g-log" class="log"></div>
+      </div>
+    </section>
+
+    <!-- Екран завершення кар'єри -->
+    <section id="screen-end" class="screen hidden">
+      <div class="card" id="end-content"></div>
+    </section>
+  </div>
+
+  <!-- Модальне вікно -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div id="modal-buttons" class="modal-buttons"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
